@@ -18,7 +18,7 @@ A small, free web app for **listening tests** of speech synthesis (TTS) and voic
 Interface languages: Persian, English, Central Kurdish (Kurdish texts are a draft; please help review them).
 
 ## Results
-`admin.html?study=<id>` shows, per language, section and system: number of ratings and listeners, mean score, 95% confidence intervals (over ratings and over listener means), and paired t-tests between systems over listener means. Listeners who fail hidden quality checks (a real recording rated ≤ 2, or a degraded anchor rated ≥ 4) can be excluded. Everything can be downloaded as CSV.
+`admin.html?study=<id>` shows, per language and section: a **ranking** of the systems with an automatic written summary (which system is best, whether the gap to the next one is significant, how far the best system is from real recordings, how often each system wins per sentence), the **highest- and lowest-rated clips** with playback, the **distribution of ratings** (1–5) per system, and **listener agreement** (correlation with the other listeners). It also lists, per system: number of ratings and listeners, mean score, 95% confidence intervals (over ratings and over listener means), and paired t-tests between systems over listener means. Listeners who fail hidden quality checks (a real recording rated ≤ 2, or a degraded anchor rated ≥ 4) can be excluded. Everything can be downloaded as CSV.
 
 ## Make your own study
 1. Use this repository as a template (or fork it) and enable GitHub Pages.
