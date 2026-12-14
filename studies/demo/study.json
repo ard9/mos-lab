@@ -1,0 +1,351 @@
+{
+ "id": "demo",
+ "title": {
+  "en": "mos-lab demo",
+  "fa": "نمونه‌ی آزمایشی mos-lab",
+  "ckb": "نموونەی تاقیکاری mos-lab"
+ },
+ "description": {
+  "en": "Demo study with synthetic tones instead of speech, to try the test flow.",
+  "fa": "این یک آزمون نمایشی است و به‌جای گفتار، صداهای ساختگی دارد تا روند آزمون را امتحان کنید.",
+  "ckb": "ئەمە تاقیکردنەوەیەکی نمایشییە و لەجیاتی قسە، دەنگی دەستکرد تێدایە."
+ },
+ "backend": "",
+ "access": "open",
+ "ask_name": true,
+ "ui_languages": [
+  "fa",
+  "en",
+  "ckb"
+ ],
+ "test_languages": [
+  "fa",
+  "ckb"
+ ],
+ "sections": [
+  "mos",
+  "smos"
+ ],
+ "check_rule": {
+  "high_fail_at_or_below": 2,
+  "low_fail_at_or_above": 4
+ },
+ "training": {
+  "fa": {
+   "mos": [
+    {
+     "audio": "audio/fa_train_good.mp3",
+     "expected": 5
+    },
+    {
+     "audio": "audio/fa_train_mid.mp3",
+     "expected": 3
+    },
+    {
+     "audio": "audio/fa_train_bad.mp3",
+     "expected": 1
+    }
+   ],
+   "smos": [
+    {
+     "ref": "audio/fa_ref1.mp3",
+     "audio": "audio/fa_smos1_ground_truth.mp3",
+     "expected": 5
+    },
+    {
+     "ref": "audio/fa_ref1.mp3",
+     "audio": "audio/fa_smos1_system_b.mp3",
+     "expected": 1
+    }
+   ]
+  },
+  "ckb": {
+   "mos": [
+    {
+     "audio": "audio/ckb_train_good.mp3",
+     "expected": 5
+    },
+    {
+     "audio": "audio/ckb_train_mid.mp3",
+     "expected": 3
+    },
+    {
+     "audio": "audio/ckb_train_bad.mp3",
+     "expected": 1
+    }
+   ],
+   "smos": [
+    {
+     "ref": "audio/ckb_ref1.mp3",
+     "audio": "audio/ckb_smos1_ground_truth.mp3",
+     "expected": 5
+    },
+    {
+     "ref": "audio/ckb_ref1.mp3",
+     "audio": "audio/ckb_smos1_system_b.mp3",
+     "expected": 1
+    }
+   ]
+  }
+ },
+ "items": [
+  {
+   "id": "fa_s1_ground_truth",
+   "lang": "fa",
+   "section": "mos",
+   "system": "ground_truth",
+   "sentence": "fa_s1",
+   "audio": "audio/fa_s1_ground_truth.mp3"
+  },
+  {
+   "id": "fa_s1_system_a",
+   "lang": "fa",
+   "section": "mos",
+   "system": "system_a",
+   "sentence": "fa_s1",
+   "audio": "audio/fa_s1_system_a.mp3"
+  },
+  {
+   "id": "fa_s1_system_b",
+   "lang": "fa",
+   "section": "mos",
+   "system": "system_b",
+   "sentence": "fa_s1",
+   "audio": "audio/fa_s1_system_b.mp3"
+  },
+  {
+   "id": "fa_s2_ground_truth",
+   "lang": "fa",
+   "section": "mos",
+   "system": "ground_truth",
+   "sentence": "fa_s2",
+   "audio": "audio/fa_s2_ground_truth.mp3"
+  },
+  {
+   "id": "fa_s2_system_a",
+   "lang": "fa",
+   "section": "mos",
+   "system": "system_a",
+   "sentence": "fa_s2",
+   "audio": "audio/fa_s2_system_a.mp3"
+  },
+  {
+   "id": "fa_s2_system_b",
+   "lang": "fa",
+   "section": "mos",
+   "system": "system_b",
+   "sentence": "fa_s2",
+   "audio": "audio/fa_s2_system_b.mp3"
+  },
+  {
+   "id": "fa_s3_ground_truth",
+   "lang": "fa",
+   "section": "mos",
+   "system": "ground_truth",
+   "sentence": "fa_s3",
+   "audio": "audio/fa_s3_ground_truth.mp3",
+   "check": "high"
+  },
+  {
+   "id": "fa_s3_system_a",
+   "lang": "fa",
+   "section": "mos",
+   "system": "system_a",
+   "sentence": "fa_s3",
+   "audio": "audio/fa_s3_system_a.mp3"
+  },
+  {
+   "id": "fa_s3_system_b",
+   "lang": "fa",
+   "section": "mos",
+   "system": "system_b",
+   "sentence": "fa_s3",
+   "audio": "audio/fa_s3_system_b.mp3"
+  },
+  {
+   "id": "fa_check_low",
+   "lang": "fa",
+   "section": "mos",
+   "system": "anchor_low",
+   "check": "low",
+   "audio": "audio/fa_check_low.mp3"
+  },
+  {
+   "id": "fa_smos1_ground_truth",
+   "lang": "fa",
+   "section": "smos",
+   "system": "ground_truth",
+   "ref": "audio/fa_ref1.mp3",
+   "audio": "audio/fa_smos1_ground_truth.mp3"
+  },
+  {
+   "id": "fa_smos1_system_a",
+   "lang": "fa",
+   "section": "smos",
+   "system": "system_a",
+   "ref": "audio/fa_ref1.mp3",
+   "audio": "audio/fa_smos1_system_a.mp3"
+  },
+  {
+   "id": "fa_smos1_system_b",
+   "lang": "fa",
+   "section": "smos",
+   "system": "system_b",
+   "ref": "audio/fa_ref1.mp3",
+   "audio": "audio/fa_smos1_system_b.mp3"
+  },
+  {
+   "id": "fa_smos2_ground_truth",
+   "lang": "fa",
+   "section": "smos",
+   "system": "ground_truth",
+   "ref": "audio/fa_ref2.mp3",
+   "audio": "audio/fa_smos2_ground_truth.mp3"
+  },
+  {
+   "id": "fa_smos2_system_a",
+   "lang": "fa",
+   "section": "smos",
+   "system": "system_a",
+   "ref": "audio/fa_ref2.mp3",
+   "audio": "audio/fa_smos2_system_a.mp3"
+  },
+  {
+   "id": "fa_smos2_system_b",
+   "lang": "fa",
+   "section": "smos",
+   "system": "system_b",
+   "ref": "audio/fa_ref2.mp3",
+   "audio": "audio/fa_smos2_system_b.mp3"
+  },
+  {
+   "id": "ckb_s1_ground_truth",
+   "lang": "ckb",
+   "section": "mos",
+   "system": "ground_truth",
+   "sentence": "ckb_s1",
+   "audio": "audio/ckb_s1_ground_truth.mp3"
+  },
+  {
+   "id": "ckb_s1_system_a",
+   "lang": "ckb",
+   "section": "mos",
+   "system": "system_a",
+   "sentence": "ckb_s1",
+   "audio": "audio/ckb_s1_system_a.mp3"
+  },
+  {
+   "id": "ckb_s1_system_b",
+   "lang": "ckb",
+   "section": "mos",
+   "system": "system_b",
+   "sentence": "ckb_s1",
+   "audio": "audio/ckb_s1_system_b.mp3"
+  },
+  {
+   "id": "ckb_s2_ground_truth",
+   "lang": "ckb",
+   "section": "mos",
+   "system": "ground_truth",
+   "sentence": "ckb_s2",
+   "audio": "audio/ckb_s2_ground_truth.mp3"
+  },
+  {
+   "id": "ckb_s2_system_a",
+   "lang": "ckb",
+   "section": "mos",
+   "system": "system_a",
+   "sentence": "ckb_s2",
+   "audio": "audio/ckb_s2_system_a.mp3"
+  },
+  {
+   "id": "ckb_s2_system_b",
+   "lang": "ckb",
+   "section": "mos",
+   "system": "system_b",
+   "sentence": "ckb_s2",
+   "audio": "audio/ckb_s2_system_b.mp3"
+  },
+  {
+   "id": "ckb_s3_ground_truth",
+   "lang": "ckb",
+   "section": "mos",
+   "system": "ground_truth",
+   "sentence": "ckb_s3",
+   "audio": "audio/ckb_s3_ground_truth.mp3",
+   "check": "high"
+  },
+  {
+   "id": "ckb_s3_system_a",
+   "lang": "ckb",
+   "section": "mos",
+   "system": "system_a",
+   "sentence": "ckb_s3",
+   "audio": "audio/ckb_s3_system_a.mp3"
+  },
+  {
+   "id": "ckb_s3_system_b",
+   "lang": "ckb",
+   "section": "mos",
+   "system": "system_b",
+   "sentence": "ckb_s3",
+   "audio": "audio/ckb_s3_system_b.mp3"
+  },
+  {
+   "id": "ckb_check_low",
+   "lang": "ckb",
+   "section": "mos",
+   "system": "anchor_low",
+   "check": "low",
+   "audio": "audio/ckb_check_low.mp3"
+  },
+  {
+   "id": "ckb_smos1_ground_truth",
+   "lang": "ckb",
+   "section": "smos",
+   "system": "ground_truth",
+   "ref": "audio/ckb_ref1.mp3",
+   "audio": "audio/ckb_smos1_ground_truth.mp3"
+  },
+  {
+   "id": "ckb_smos1_system_a",
+   "lang": "ckb",
+   "section": "smos",
+   "system": "system_a",
+   "ref": "audio/ckb_ref1.mp3",
+   "audio": "audio/ckb_smos1_system_a.mp3"
+  },
+  {
+   "id": "ckb_smos1_system_b",
+   "lang": "ckb",
+   "section": "smos",
+   "system": "system_b",
+   "ref": "audio/ckb_ref1.mp3",
+   "audio": "audio/ckb_smos1_system_b.mp3"
+  },
+  {
+   "id": "ckb_smos2_ground_truth",
+   "lang": "ckb",
+   "section": "smos",
+   "system": "ground_truth",
+   "ref": "audio/ckb_ref2.mp3",
+   "audio": "audio/ckb_smos2_ground_truth.mp3"
+  },
+  {
+   "id": "ckb_smos2_system_a",
+   "lang": "ckb",
+   "section": "smos",
+   "system": "system_a",
+   "ref": "audio/ckb_ref2.mp3",
+   "audio": "audio/ckb_smos2_system_a.mp3"
+  },
+  {
+   "id": "ckb_smos2_system_b",
+   "lang": "ckb",
+   "section": "smos",
+   "system": "system_b",
+   "ref": "audio/ckb_ref2.mp3",
+   "audio": "audio/ckb_smos2_system_b.mp3"
+  }
+ ]
+}
