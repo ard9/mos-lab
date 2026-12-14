@@ -5,6 +5,8 @@ A small, free web app for **listening tests** of speech synthesis (TTS) and voic
 
 **Try the demo:** `https://ard9.github.io/mos-lab/?study=demo` (synthetic tones, answers stay in your browser) · results: `admin.html?study=demo`
 
+**Pilot with real speech:** `https://ard9.github.io/mos-lab/?study=audio8-pilot` (Persian and Central Kurdish; Mozilla Common Voice recordings, CC0, and Audio8 TTS outputs)
+
 ## What a listener sees
 1. Name or nickname (and an invitation code, if the study uses codes)
 2. Consent
