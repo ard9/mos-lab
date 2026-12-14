@@ -11,13 +11,13 @@ function startScreen(error) {
   V().innerHTML = `
     <section class="card">
       <p>Study: <b>${esc(A.study.id)}</b> — ${demo ? "demo mode (results stored in this browser only)" : "Google Sheet backend"}</p>
-      ${demo ? "" : `<label>Admin key<input id="key" type="password" autocomplete="off"></label>`}
+      ${demo ? "" : `<label class="field"><span>Admin key</span><input id="key" type="password" autocomplete="off"></label>`}
       ${error ? `<p class="msg err">${esc(error)}</p>` : ""}
       <div class="row">
-        <button class="primary" id="load">Load results</button>
+        <button class="btn primary" id="load">Load results</button>
         <label class="check" style="margin:16px 0 0">or load a ratings CSV: <input type="file" id="csv" accept=".csv"></label>
       </div>
-      ${demo ? `<p class="muted">Demo data lives only in this browser. <button id="clear">Clear demo data</button></p>` : ""}
+      ${demo ? `<p class="muted">Demo data lives only in this browser. <button class="btn" id="clear">Clear demo data</button></p>` : ""}
     </section>`;
   document.getElementById("load").onclick = async () => {
     try {
@@ -75,7 +75,7 @@ function render() {
       <p><b>${listeners.size}</b> listeners, <b>${all.length}</b> ratings. Used: <b>${usedListeners.size}</b> listeners, <b>${used.length}</b> ratings.</p>
       <label class="check"><input type="checkbox" id="excl" ${exclude ? "checked" : ""}> Exclude listeners who failed a quality check (${Object.keys(fails).length})</label>
       <label class="check"><input type="checkbox" id="exclh" ${excludeHearing ? "checked" : ""}> Exclude listeners who reported a hearing problem (${hearingYes.size})</label>
-      <div class="row"><button id="dl-r">Download ratings CSV</button><button id="dl-p">Download participants CSV</button><button id="dl-s">Download summary CSV</button><button id="back">Back</button></div>
+      <div class="row"><button class="btn" id="dl-r">Download ratings CSV</button><button class="btn" id="dl-p">Download participants CSV</button><button class="btn" id="dl-s">Download summary CSV</button><button class="btn ghost" id="back">Back</button></div>
     </section>`;
   const summary = [];
   for (const g of Object.keys(groups).sort()) {
@@ -106,16 +106,16 @@ function render() {
     html += `
       <section class="card">
         <h2>${esc(lang)} · ${esc(sec.toUpperCase())}</h2>
-        <table><thead><tr><th>System</th><th>Ratings</th><th>Listeners</th><th>Mean</th><th>95% CI (ratings)</th><th>95% CI (listeners)</th></tr></thead><tbody>${rowsHtml}</tbody></table>
+        <div class="tablewrap"><table><thead><tr><th>System</th><th>Ratings</th><th>Listeners</th><th>Mean</th><th>95% CI (ratings)</th><th>95% CI (listeners)</th></tr></thead><tbody>${rowsHtml}</tbody></table></div>
         ${pairs ? `<h3>Paired comparisons (per-listener means, two-sided paired t-test)</h3>
-        <table><thead><tr><th>Pair</th><th>Listeners</th><th>Diff.</th><th>First higher</th><th>t</th><th>p</th></tr></thead><tbody>${pairs}</tbody></table>` : ""}
+        <div class="tablewrap"><table><thead><tr><th>Pair</th><th>Listeners</th><th>Diff.</th><th>First higher</th><th>t</th><th>p</th></tr></thead><tbody>${pairs}</tbody></table></div>` : ""}
       </section>`;
   }
   // participants
   const cnt = {}; all.forEach(r => cnt[r.participant_id] = (cnt[r.participant_id] || 0) + 1);
   const pRows = (parts.length ? parts : Array.from(listeners).map(id => ({ participant_id: id }))).map(p =>
     `<tr><td>${esc(String(p.participant_id).slice(0, 8))}</td><td>${esc(p.name || "")}</td><td>${esc(p.native || "")}</td><td>${esc(p.test_langs || "")}</td><td>${esc(p.headphones || "")}</td><td>${esc(p.hearing || "")}</td><td class="num">${cnt[p.participant_id] || 0}</td><td class="num">${fails[p.participant_id] || 0}</td><td>${p.finished ? "✓" : ""}</td></tr>`).join("");
-  html += `<section class="card"><h2>Listeners</h2><table><thead><tr><th>ID</th><th>Name</th><th>Native</th><th>Rated</th><th>Headphones</th><th>Hearing problem</th><th>Ratings</th><th>Failed checks</th><th>Finished</th></tr></thead><tbody>${pRows}</tbody></table></section>`;
+  html += `<section class="card"><h2>Listeners</h2><div class="tablewrap"><table><thead><tr><th>ID</th><th>Name</th><th>Native</th><th>Rated</th><th>Headphones</th><th>Hearing problem</th><th>Ratings</th><th>Failed checks</th><th>Finished</th></tr></thead><tbody>${pRows}</tbody></table></div></section>`;
   V().innerHTML = html;
   document.getElementById("excl").onchange = render;
   document.getElementById("exclh").onchange = render;

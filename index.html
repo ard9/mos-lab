@@ -2,21 +2,22 @@
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#4f46e5">
 <title>Listening test</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;700&family=Noto+Sans+Arabic:wght@400;600&display=swap" rel="stylesheet">
+<link rel="preload" href="assets/fonts/vazirmatn-arabic-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
 <header class="top">
+  <div class="logo" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 10v4M8 7v10M12 4v16M16 8v8M20 11v2"/></svg></div>
   <h1 id="app-title">Listening test</h1>
-  <nav id="langbar" aria-label="Language"></nav>
+  <nav id="langbar" class="seg" aria-label="Language"></nav>
 </header>
 <p id="demo" class="banner" hidden></p>
 <p id="draftnote" class="banner soft" hidden></p>
-<main id="view"><section class="card"><p>…</p></section></main>
+<main id="view"><section class="card"><p class="muted">…</p></section></main>
+<div id="dock" class="dock"></div>
 <footer class="foot">mos-lab</footer>
 <script src="assets/common.js"></script>
 <script src="assets/app.js"></script>

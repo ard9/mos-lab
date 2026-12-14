@@ -61,7 +61,7 @@ Interface languages: Persian, English, Central Kurdish (Kurdish texts are a draf
 `tools/make_demo_study.py` builds the demo study and is a working example.
 
 ## License
-MIT. Audio in `studies/` keeps the license of its source.
+MIT. Audio in `studies/` keeps the license of its source. The Vazirmatn font in `assets/fonts/` is under the SIL Open Font License 1.1 (`assets/fonts/OFL.txt`).
 
 ---
 
