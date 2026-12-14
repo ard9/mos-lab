@@ -7,6 +7,8 @@ const I18N = {
   en: {
     dir: "ltr", name: "English",
     app_title: "Listening test", lang_label: "Language",
+    feat_time: "About 20–30 minutes", feat_headphones: "Headphones and a quiet place", feat_save: "Progress is saved; take breaks any time",
+    form_title: "Start the test",
     welcome: "Welcome! In this test you will listen to short speech recordings and rate them. It takes about 20–30 minutes. Your progress is saved after every answer, so you can take a break and come back later.",
     your_name: "Name or nickname", token: "Invitation code", start: "Start",
     name_required: "Please enter a name or nickname.", token_required: "Please enter your invitation code.",
@@ -42,6 +44,8 @@ const I18N = {
   fa: {
     dir: "rtl", name: "فارسی",
     app_title: "آزمون شنیداری", lang_label: "زبان",
+    feat_time: "حدود ۲۰ تا ۳۰ دقیقه", feat_headphones: "با هدفون و در جای آرام", feat_save: "پیشرفت ذخیره می‌شود؛ هر وقت خواستید استراحت کنید",
+    form_title: "شروع آزمون",
     welcome: "خوش آمدید! در این آزمون چند صدای کوتاه می‌شنوید و به آن‌ها نمره می‌دهید. حدود ۲۰ تا ۳۰ دقیقه طول می‌کشد. پیشرفت شما بعد از هر پاسخ ذخیره می‌شود؛ می‌توانید استراحت کنید و بعداً ادامه دهید.",
     your_name: "نام یا نام مستعار", token: "کد دعوت", start: "شروع",
     name_required: "لطفاً یک نام یا نام مستعار وارد کنید.", token_required: "لطفاً کد دعوت را وارد کنید.",
@@ -77,6 +81,8 @@ const I18N = {
   ckb: {
     dir: "rtl", name: "کوردی",
     app_title: "تاقیکردنەوەی گوێگرتن", lang_label: "زمان",
+    feat_time: "نزیکەی ٢٠ تا ٣٠ خولەک", feat_headphones: "بە گوێکێ و لە شوێنێکی بێدەنگ", feat_save: "پێشکەوتن پاشەکەوت دەکرێت؛ هەر کاتێک ویستت پشوو بدە",
+    form_title: "دەستپێکردنی تاقیکردنەوە",
     welcome: "بەخێربێیت! لەم تاقیکردنەوەیەدا گوێ لە چەند دەنگێکی کورت دەگریت و نمرەیان پێ دەدەیت. نزیکەی ٢٠ تا ٣٠ خولەک دەخایەنێت. پێشکەوتنەکەت دوای هەر وەڵامێک پاشەکەوت دەکرێت؛ دەتوانیت پشوو بدەیت و دواتر بەردەوام بیت.",
     your_name: "ناو یان نازناو", token: "کۆدی بانگهێشت", start: "دەستپێکردن",
     name_required: "تکایە ناوێک یان نازناوێک بنووسە.", token_required: "تکایە کۆدی بانگهێشت بنووسە.",

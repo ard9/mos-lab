@@ -46,17 +46,33 @@ function steps(n) { return `<div class="steps">${[1, 2, 3].map(i => `<i class="$
 /* ---------- 1. Welcome ---------- */
 function welcome(error) {
   const st = S.study, u = S.ui, desc = loc(st.description, u);
+  const ICO = {
+    time: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>',
+    hp: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 15v-3a8 8 0 0 1 16 0v3"/><rect x="3" y="14" width="5" height="7" rx="2"/><rect x="16" y="14" width="5" height="7" rx="2"/></svg>',
+    save: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h11l3 3v13H5z"/><path d="M8 4v5h7V4M8 20v-6h8v6"/></svg>',
+  };
   view().innerHTML = `
-    <section class="card">
-      ${steps(1)}
-      <h2>${esc(loc(st.title, u) || t(u, "app_title"))}</h2>
-      <p class="lead">${esc(t(u, "welcome"))}</p>
-      ${desc ? `<p class="muted">${esc(desc)}</p>` : ""}
-      <label class="field"><span>${esc(t(u, "your_name"))}</span><input id="f-name" autocomplete="nickname" value="${esc(S.name)}"></label>
-      ${st.access === "token" ? `<label class="field"><span>${esc(t(u, "token"))}</span><input id="f-token" autocomplete="off" spellcheck="false" dir="ltr" value="${esc(S.token)}"></label>` : ""}
-      ${error ? msg(error, "err") : ""}
-      <div class="actions"><button class="btn primary" id="go">${esc(t(u, "start"))} ${arrow()}</button></div>
-    </section>`;
+    <div class="welcome">
+      <section class="hero">
+        <div class="wave" aria-hidden="true">${Array.from({ length: 28 }, (_, i) => `<i style="--h:${20 + Math.round(70 * Math.abs(Math.sin(i * 0.7) * Math.cos(i * 0.23)))}%;--d:${(i % 7) * 0.12}s"></i>`).join("")}</div>
+        <h2>${esc(loc(st.title, u) || t(u, "app_title"))}</h2>
+        <p>${esc(t(u, "welcome"))}</p>
+        <ul class="feats">
+          <li>${ICO.time}<span>${esc(t(u, "feat_time"))}</span></li>
+          <li>${ICO.hp}<span>${esc(t(u, "feat_headphones"))}</span></li>
+          <li>${ICO.save}<span>${esc(t(u, "feat_save"))}</span></li>
+        </ul>
+        ${desc ? `<p class="small">${esc(desc)}</p>` : ""}
+      </section>
+      <section class="card formcard">
+        ${steps(1)}
+        <h2>${esc(t(u, "form_title"))}</h2>
+        <label class="field"><span>${esc(t(u, "your_name"))}</span><input id="f-name" autocomplete="nickname" value="${esc(S.name)}"></label>
+        ${st.access === "token" ? `<label class="field"><span>${esc(t(u, "token"))}</span><input id="f-token" autocomplete="off" spellcheck="false" dir="ltr" value="${esc(S.token)}"></label>` : ""}
+        ${error ? msg(error, "err") : ""}
+        <div class="actions"><button class="btn primary" id="go">${esc(t(u, "start"))} ${arrow()}</button></div>
+      </section>
+    </div>`;
   const go = () => {
     S.name = $("#f-name").value.trim();
     if (st.access === "token") S.token = ($("#f-token").value || "").trim();
