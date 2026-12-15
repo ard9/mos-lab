@@ -58,7 +58,7 @@ Interface languages: Persian, English, Central Kurdish (Kurdish texts are a draf
 - `id` of each item must be unique; every listener rates every item of the languages they choose.
 - `check`: optional, `"high"` (should be rated high) or `"low"` (should be rated low), used to screen inattentive listeners.
 
-`tools/make_demo_study.py` builds the demo study and is a working example.
+`tools/make_demo_study.py` builds the demo study and is a working example. `tools/make_pilot_study.py` built the `audio8-pilot` study from the private unseen-speaker test set (run it in Colab; it reads the evaluation outputs and writes `audio8-pilot.zip`). For the final study, change `SYSTEMS` to the models being compared.
 
 ## License
 MIT. Audio in `studies/` keeps the license of its source. The Vazirmatn font in `assets/fonts/` is under the SIL Open Font License 1.1 (`assets/fonts/OFL.txt`).
